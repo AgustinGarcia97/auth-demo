@@ -6,7 +6,7 @@
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
         <version>4.0.0</version>
-        <relativePath/> <!-- look -->
+        <relativePath/> <!--  -->
     </parent><!-- lookup parent from repository -->
     <groupId>com.example</groupId>
     <artifactId>auth-demo</artifactId>
