@@ -1,6 +1,7 @@
 package com.example.authdemo.infrastructure.config;
 
 
+import com.example.authdemo.infrastructure.security.JwtAuthenticationFilter;
 import lombok.Data;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
@@ -28,8 +29,8 @@ import static org.springframework.security.config.http.SessionCreationPolicy.STA
 @RequiredArgsConstructor
 @Data
 public class SecurityConfig {
-    // TODO: Se implementará en feature/jwt-authentication
-    // private final JwtAuthenticationFilter jwtAuthFilter;
+
+     private final JwtAuthenticationFilter jwtAuthFilter;
     //private final AuthenticationProvider authenticationProvider;
     // TODO: Se implementará en feature/security-event-logging
     // private final SecurityEventLogger securityEventLogger;

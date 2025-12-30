@@ -1,7 +1,7 @@
-package com.example.authdemo.application.service;
+package com.example.authdemo.domain.model;
 
 
-import com.example.authdemo.application.service.enums.Role;
+import com.example.authdemo.domain.model.enums.Role;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;

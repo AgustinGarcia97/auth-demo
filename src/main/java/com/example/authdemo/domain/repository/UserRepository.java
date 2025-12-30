@@ -1,7 +1,7 @@
 package com.example.authdemo.domain.repository;
 
 
-import com.example.authdemo.application.service.User;
+import com.example.authdemo.domain.model.User;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
