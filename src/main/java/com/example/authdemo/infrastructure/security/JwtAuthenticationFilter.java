@@ -30,7 +30,7 @@ public abstract class JwtAuthenticationFilter extends OncePerRequestFilter {
 
     private final JwtService jwtService;
     private final UserDetailsService userDetailsService;
-    //private final SecurityEventLogger securityEventLogger;
+    private final SecurityEventLogger securityEventLogger;
    // private final RateLimiterConfig rateLimiterConfig;
     //private final MFAService mfaService;
     /*
