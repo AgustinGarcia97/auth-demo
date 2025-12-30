@@ -2,11 +2,13 @@ package com.example.authdemo.infrastructure.config;
 
 
 import com.example.authdemo.infrastructure.security.JwtAuthenticationFilter;
+import com.example.authdemo.infrastructure.security.SecurityEventLogger;
 import lombok.Data;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
+
 
 import org.springframework.security.authentication.AuthenticationProvider;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -31,18 +33,18 @@ import static org.springframework.security.config.http.SessionCreationPolicy.STA
 public class SecurityConfig {
 
      private final JwtAuthenticationFilter jwtAuthFilter;
-    //private final AuthenticationProvider authenticationProvider;
+    private final AuthenticationProvider authenticationProvider;
     // TODO: Se implementará en feature/security-event-logging
-    // private final SecurityEventLogger securityEventLogger;
+     private final SecurityEventLogger securityEventLogger;
 
     // TODO: Se implementará en feature/rate-limiting
-    // private final RateLimiterConfig rateLimiterConfig;
+     private final RateLimiterConfig rateLimiterConfig;
 
     // TODO: Se implementará en feature/security-headers
-    // private final HeaderWriterFilter headerWriterFilter;
+     private final HeaderWriterFilter headerWriterFilter;
 
     // TODO: Se implementará en feature/oauth2-integration
-    // private final OAuth2UserService<OAuth2UserRequest, OAuth2User> oauth2UserService
+    // private final OAuth2UserService<OAuth2UserRequest, OAuth2User> oauth2UserService;
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
@@ -54,10 +56,10 @@ public class SecurityConfig {
                         .anyRequest()
                         .authenticated())
                 .sessionManagement(session -> session.sessionCreationPolicy(STATELESS))
-                .authenticationProvider(null); //change for authentication provider
-                /*
+                .authenticationProvider(authenticationProvider)
                 .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class)
-                .addFilterAfter(headerWriterFilter, HeaderWriterFilter.class)
+                .addFilterAfter(headerWriterFilter, HeaderWriterFilter.class);
+                /*
                 .oauth2Login(oauth2 -> oauth2
                         .userInfoEndpoint(userInfo -> userInfo
                                 .userService(oauth2UserService))
